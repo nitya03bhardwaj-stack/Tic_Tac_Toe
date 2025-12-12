@@ -1,97 +1,111 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Tic Tac Toe (React Native)
 
-# Getting Started
+A simple and clean 3x3 Tic Tac Toe game built using React Native. The app supports two-player gameplay on the same device, highlights the winning combination with a strike-through line, and shows toast-style alerts using `react-native-snackbar`.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## 📱 Features
 
-## Step 1: Start Metro
+* Classic 3x3 Tic Tac Toe board
+* Two-player mode (X vs O)
+* Winning line overlay for all win conditions
+* Snackbar alerts for invalid moves and game results
+* Reset game option
+* Modular components (Icons, Strike, Board)
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## 🛠️ Tech Stack
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+* **React Native**
+* **TypeScript / JavaScript**
+* **react-native-snackbar** for notifications
+* **react-native-vector-icons** (if used for icons)
 
-```sh
-# Using npm
-npm start
+## 📂 Project Structure (example)
 
-# OR using Yarn
-yarn start
+```
+Tic_Tac_Toe/
+│── components/
+│   ├── Icons.tsx
+│   ├── Strike.tsx
+│── App.tsx
+│── package.json
+│── README.md
 ```
 
-## Step 2: Build and run your app
+## ▶️ Running the App
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+### 1. Install dependencies
 
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
+```
+npm install
 ```
 
-### iOS
+### 2. Start Metro bundler
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
+```
+npx react-native start
 ```
 
-Then, and every time you update your native dependencies, run:
+### 3. Run on Android
 
-```sh
-bundle exec pod install
+```
+npx react-native run-android
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+### 4. Run on iOS (macOS only)
 
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
+```
+npx react-native run-ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+## 🎮 How It Works
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+* Tap on any empty square to place **X** or **O**.
+* The game alternates turns automatically.
+* When a player wins, a strike line appears over the winning row, column, or diagonal.
+* Snackbar shows win message or draw.
+* Press **Reset** to start a new game.
 
-## Step 3: Modify your app
+## ✨ Components Overview
 
-Now that you have successfully run the app, let's make changes!
+### **Icons.tsx**
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+Handles rendering X or O icons visually.
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+### **Strike.tsx**
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+Draws the overlay line for the winning combination.
 
-## Congratulations! :tada:
+### **App.tsx**
 
-You've successfully run and modified your React Native App. :partying_face:
+Main logic:
 
-### Now what?
+* Game state
+* Turn switching
+* Win detection
+* Rendering grid
+* Reset handler
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+## 🚧 Common Issues
 
-# Troubleshooting
+### **Module resolution error for components**
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+If you see something like:
 
-# Learn More
+```
+Unable to resolve module ./src or ./components
+```
 
-To learn more about React Native, take a look at the following resources:
+Fix: Check your import path
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+```
+import Icons from './components/Icons';
+```
+
+Ensure folder spelling is correct.
+
+## 📜 License
+
+This project is open-source and free to use.
+
+## 🙌 Contribution
+
+Feel free to submit PRs or open issues for improvements.
